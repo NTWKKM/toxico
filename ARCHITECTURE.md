@@ -22,5 +22,5 @@
 ## 3. Repository Structure
 - `/index.html`: Single-page application with CSS design tokens, shared SVG symbols, declarative resource data, and interactive state logic.
 - `/server.js`: Minimal Express static server on `0.0.0.0:3000` serving `/pdfs`, `/docs`, and `/index.html`.
-- `/pdfs/`: Clinical toxicology PDF guidelines (Ramathibodi Poison Center protocols).
+- `/pdfs/`: Clinical toxicology PDF guidelines (Ramathibodi Poison Center protocols: Neurotoxic snakebites, Antivenom administration, Antivenom allergic reactions, CCB overdose, and Digitalis / Cardiac glycoside exposure).
 - `/docs/ARDS_presentation.html`: Bilingual (TH/EN) 28-slide interactive ARDS fellowship deck with deduplicated medical image assets (`ARDS_IMAGES`).
