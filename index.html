@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Toxico Index · Clinical Toxicology Resources</title>
   <meta name="description" content="Clinical toxicology index, lecture links, research papers, and antivenom clinical guidelines.">
   <meta property="og:title" content="Toxico Index · Clinical Toxicology Resources">
@@ -81,7 +81,29 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 4.5rem;
       overflow-x: clip;
+    }
+
+    /* Skip to Content Link (Keyboard Accessibility) */
+    .skip-link {
+      position: fixed;
+      top: 0.5rem;
+      left: max(0.75rem, env(safe-area-inset-left));
+      z-index: 100;
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      background: var(--ink-primary);
+      color: var(--bg-elevated);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-decoration: none;
+      transform: translateY(-160%);
+      transition: transform 0.15s var(--ease);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
     }
 
     body {
@@ -109,7 +131,7 @@
     .top-bar-inner {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 0.65rem clamp(1.125rem, 3vw, 2.5rem);
+      padding: 0.65rem max(clamp(1.125rem, 3vw, 2.5rem), env(safe-area-inset-right)) 0.65rem max(clamp(1.125rem, 3vw, 2.5rem), env(safe-area-inset-left));
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -164,6 +186,13 @@
       border-radius: 6px;
       font-size: 0.875rem;
       font-weight: 500;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .top-nav::-webkit-scrollbar {
+      display: none;
     }
 
     .top-nav a {
@@ -224,6 +253,11 @@
       transition: border-color 0.15s var(--ease);
     }
 
+    .search-box input::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
     .search-box input::placeholder {
       color: var(--ink-muted);
     }
@@ -237,6 +271,42 @@
     .search-box input:focus ~ .search-kbd,
     .search-box input:not(:placeholder-shown) ~ .search-kbd {
       display: none;
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 0.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1.625rem;
+      height: 1.625rem;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: color 0.15s var(--ease), background-color 0.15s var(--ease);
+    }
+
+    .search-clear-btn[hidden] {
+      display: none;
+    }
+
+    .search-clear-btn:hover {
+      color: var(--ink-primary);
+      background: var(--bg-subtle);
+    }
+
+    .search-clear-btn svg {
+      position: static;
+      transform: none;
+      width: 0.8rem;
+      height: 0.8rem;
+      pointer-events: none;
     }
 
     kbd.search-kbd {
@@ -302,6 +372,9 @@
       fill: currentColor;
     }
 
+    .brand-wordmark:focus-visible,
+    .skip-link:focus-visible,
+    .search-clear-btn:focus-visible,
     .btn-ghost:focus-visible,
     .fav-btn:focus-visible,
     .card-link:focus-visible,
@@ -310,6 +383,7 @@
     .filter-chip:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
+      border-radius: 4px;
     }
 
     .btn-ghost svg {
@@ -322,8 +396,8 @@
       position: relative;
       max-width: 1200px;
       margin: 0 auto;
-      --spine-x: clamp(1.35rem, 2.5vw, 2.1rem);
-      padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1.125rem, 3vw, 2.5rem) 2rem calc(var(--spine-x) + 1.35rem);
+      --spine-x: max(clamp(1.35rem, 2.5vw, 2.1rem), calc(env(safe-area-inset-left) + 1rem));
+      padding: clamp(1.5rem, 3vw, 2.25rem) max(clamp(1.125rem, 3vw, 2.5rem), env(safe-area-inset-right)) 2rem calc(var(--spine-x) + 1.35rem);
       scroll-margin-top: 4.5rem;
     }
 
@@ -384,6 +458,15 @@
       min-width: 0;
     }
 
+    .workbench-title {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--ink-primary);
+    }
+
     .workbench-summary {
       font-size: 0.75rem;
       font-weight: 500;
@@ -411,11 +494,26 @@
       font-family: inherit;
       font-size: 0.75rem;
       font-weight: 500;
-      padding: 0.28rem 0.65rem;
+      padding: 0.28rem 0.6rem;
       border-radius: 4px;
       cursor: pointer;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
       transition: color 0.15s var(--ease), background-color 0.15s var(--ease);
+    }
+
+    .chip-count {
+      font-size: 0.6875rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.7;
+    }
+
+    .filter-chip.is-active .chip-count {
+      opacity: 0.85;
     }
 
     .filter-chip:hover {
@@ -509,7 +607,7 @@
     .section-meta-wrap {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
 
     .section-meta {
@@ -517,6 +615,22 @@
       font-weight: 500;
       color: var(--ink-muted);
       font-variant-numeric: tabular-nums;
+    }
+
+    .section-chevron {
+      width: 0.75rem;
+      height: 0.75rem;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+      transition: transform 0.2s var(--ease), color 0.15s var(--ease);
+    }
+
+    .section-header:hover .section-chevron {
+      color: var(--ink-primary);
+    }
+
+    .section.is-collapsed .section-chevron {
+      transform: rotate(-90deg);
     }
 
     .section.is-collapsed {
@@ -751,7 +865,8 @@
       color: var(--ink-muted);
     }
 
-    .tag-visited {
+    .tag-visited,
+    .tag-format {
       font-size: 0.75rem;
       font-weight: 500;
       color: var(--ink-muted);
@@ -759,8 +874,18 @@
       white-space: nowrap;
     }
 
-    .tag-visited::before {
+    .tag-visited::before,
+    .tag-format::before {
       content: "· ";
+    }
+
+    /* CSS Custom Highlight API for live search matches */
+    ::highlight(search-results) {
+      background-color: var(--accent-soft);
+      color: var(--accent-ink);
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 2px;
     }
 
     /* Empty Search / Filter State (Solid 1px frame per app-screens.md §11) */
@@ -910,6 +1035,16 @@
     /* Reduced motion */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto !important; }
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+      .btn-ghost:active,
+      .fav-btn:hover,
+      .section.is-active .section-node {
+        transform: none !important;
+      }
       .svg-tail,
       .svg-eye-blink,
       .svg-bubble-1,
@@ -926,8 +1061,19 @@
     @media (hover: none) {
       .fav-btn {
         opacity: 0.8;
-        width: 2.35rem;
-        height: 2.35rem;
+        width: 2.75rem;
+        height: 2.75rem;
+      }
+      .btn-ghost,
+      .search-box input {
+        min-height: 2.75rem;
+      }
+      .btn-ghost {
+        min-width: 2.75rem;
+      }
+      .search-clear-btn {
+        width: 2.25rem;
+        height: 2.25rem;
       }
       kbd.search-kbd {
         display: none;
@@ -944,10 +1090,13 @@
     }
 
     @media (max-width: 680px) {
+      html {
+        scroll-padding-top: 7.25rem;
+      }
       .top-bar-inner {
         flex-wrap: wrap;
         gap: 0.5rem;
-        padding: 0.65rem 1.125rem;
+        padding: 0.6rem max(1.125rem, env(safe-area-inset-right)) 0.6rem max(1.125rem, env(safe-area-inset-left));
       }
       .brand-wordmark {
         font-size: 0.95rem;
@@ -957,7 +1106,10 @@
         font-size: 0.75rem;
       }
       .top-nav a {
-        padding: 0.28rem 0.55rem;
+        padding: 0.45rem 0.65rem;
+        min-height: 2.25rem;
+        display: inline-flex;
+        align-items: center;
       }
       .top-actions {
         width: 100%;
@@ -968,21 +1120,28 @@
       }
       .search-box input,
       .btn-ghost {
-        height: 2.35rem;
+        min-height: 2.75rem;
+        height: 2.75rem;
+      }
+      .btn-ghost {
+        min-width: 2.75rem;
       }
       .search-box input {
-        padding-right: 0.75rem;
+        padding-right: 2.35rem;
       }
       kbd.search-kbd {
         display: none;
       }
       .page-shell {
-        --spine-x: 1.125rem;
-        padding: 1.25rem 1.125rem 1.75rem 2.25rem;
-        scroll-margin-top: 6.75rem;
+        --spine-x: max(1.125rem, calc(env(safe-area-inset-left) + 0.75rem));
+        padding: 1.25rem max(1.125rem, env(safe-area-inset-right)) 1.75rem calc(var(--spine-x) + 1.125rem);
+        scroll-margin-top: 7.25rem;
       }
       .section {
-        scroll-margin-top: 6.75rem;
+        scroll-margin-top: 7.25rem;
+      }
+      .workbench-title {
+        font-size: 1.05rem;
       }
       .workbench-node,
       .section-node {
@@ -994,7 +1153,8 @@
       }
       .filter-chip {
         flex: 1;
-        text-align: center;
+        min-height: 2.5rem;
+        padding: 0.35rem 0.4rem;
       }
       .links-grid {
         grid-template-columns: 1fr;
@@ -1006,9 +1166,11 @@
 
     /* Print Stylesheet */
     @media print {
+      .skip-link,
       .top-bar,
       .spine-finale,
       .fav-btn,
+      .section-chevron,
       .search-box,
       .top-actions,
       .status-filter-rail,
@@ -1035,6 +1197,7 @@
   </style>
 </head>
 <body>
+  <a href="#sections-root" class="skip-link">Skip to resources</a>
   <!-- Shared SVG Icon Definitions -->
   <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
     <defs>
@@ -1057,6 +1220,9 @@
       <symbol id="icon-star" viewBox="0 0 24 24">
         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
       </symbol>
+      <symbol id="icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </symbol>
     </defs>
   </svg>
 
@@ -1074,7 +1240,7 @@
       </a>
 
       <nav class="top-nav" aria-label="Primary Navigation">
-        <a href="#section-video" class="is-active" data-target="section-video">Lectures</a>
+        <a href="#section-video" class="is-active" aria-current="location" data-target="section-video">Lectures</a>
         <a href="#section-file" data-target="section-file">Guidelines</a>
         <a href="#section-link" data-target="section-link">Articles</a>
       </nav>
@@ -1087,13 +1253,13 @@
           </svg>
           <input type="search" id="search-input" placeholder="Search resources..." aria-label="Search resources" autocomplete="off">
           <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          <button type="button" class="search-clear-btn" id="search-clear-btn" aria-label="Clear search" title="Clear search" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
         </div>
-
-        <button class="btn-ghost" id="favorites-filter-btn" title="Show only favorite items" aria-label="Filter favorites" aria-pressed="false" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <use href="#icon-star"></use>
-          </svg>
-        </button>
 
         <button class="btn-ghost" id="reset-history-btn" title="Reset visited links history" aria-label="Reset visited links history" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1122,14 +1288,15 @@
       <div class="workbench-title-row">
         <span class="workbench-node" aria-hidden="true"></span>
         <div class="workbench-heading-group">
-          <span class="workbench-summary" id="workbench-summary" aria-live="polite">50 resources · 0 reviewed (0%) · 0 saved</span>
+          <h1 class="workbench-title">Toxico Index</h1>
+          <span class="workbench-summary" id="workbench-summary" aria-live="polite">50 resources · 0 reviewed (0%)</span>
         </div>
 
         <div class="status-filter-rail" role="group" aria-label="Filter by study status">
-          <button type="button" class="filter-chip is-active" data-status-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="filter-chip" data-status-filter="unread" aria-pressed="false">Unread</button>
-          <button type="button" class="filter-chip" data-status-filter="visited" aria-pressed="false">Reviewed</button>
-          <button type="button" class="filter-chip" data-status-filter="favorites" aria-pressed="false">Saved</button>
+          <button type="button" class="filter-chip is-active" data-status-filter="all" aria-pressed="true">All <span class="chip-count" data-count-for="all">50</span></button>
+          <button type="button" class="filter-chip" data-status-filter="unread" aria-pressed="false">Unread <span class="chip-count" data-count-for="unread">50</span></button>
+          <button type="button" class="filter-chip" data-status-filter="visited" aria-pressed="false">Reviewed <span class="chip-count" data-count-for="visited">0</span></button>
+          <button type="button" class="filter-chip" data-status-filter="favorites" aria-pressed="false">Saved <span class="chip-count" data-count-for="favorites">0</span></button>
         </div>
       </div>
     </section>
@@ -1526,12 +1693,14 @@
           const favLabel = isFav ? 'Remove from favorites' : 'Add to favorites';
           const isNew = isItemNew(item.added);
           const renderedHref = encodeURI(key);
+          const lowerHref = key.toLowerCase();
+          const formatLabel = lowerHref.endsWith('.pdf') ? 'PDF' : (lowerHref.startsWith('docs/') && lowerHref.endsWith('.html') ? 'Slides' : '');
 
           return `
             <div class="link-card${isVisited ? ' visited' : ''}" data-key="${escapeHtml(key)}" data-search="${escapeHtml(item.title.toLowerCase())}">
               <a class="card-link" href="${escapeHtml(renderedHref)}" target="_blank" rel="noopener noreferrer">
                 <svg class="card-icon" aria-hidden="true"><use href="#${iconId}"></use></svg>
-                <span class="card-content">${renderWithLang(item.title)}${isNew ? '<span class="tag-new">New</span>' : ''}${isVisited ? '<span class="tag-visited">Visited</span>' : ''}</span>
+                <span class="card-content"><span class="card-title-text">${renderWithLang(item.title)}</span>${isNew ? '<span class="tag-new">New</span>' : ''}${formatLabel ? `<span class="tag-format">${formatLabel}</span>` : ''}${isVisited ? '<span class="tag-visited">Visited</span>' : ''}</span>
               </a>
               <button type="button" class="fav-btn${isFav ? ' is-favorite' : ''}" aria-label="${favLabel}" title="${favLabel}" aria-pressed="${isFav ? 'true' : 'false'}">
                 <svg aria-hidden="true"><use href="#icon-star"></use></svg>
@@ -1556,6 +1725,7 @@
                 <span>${renderWithLang(sec.title)}</span>
                 <span class="section-meta-wrap">
                   <span class="section-meta" data-unit="${escapeHtml(sec.unit)}"></span>
+                  <svg class="section-chevron" aria-hidden="true"><use href="#icon-chevron"></use></svg>
                 </span>
               </button>
             </h2>
@@ -1569,8 +1739,8 @@
     const pageShell = document.getElementById('top');
     const brandLink = document.querySelector('.brand-wordmark');
     const searchInput = document.getElementById('search-input');
+    const searchClearBtn = document.getElementById('search-clear-btn');
     const clearSearchBtn = document.getElementById('clear-search-btn');
-    const favoritesFilterBtn = document.getElementById('favorites-filter-btn');
     const resetHistoryBtn = document.getElementById('reset-history-btn');
     const resetHistoryLabel = document.getElementById('reset-history-label');
     const emptyState = document.getElementById('empty-state');
@@ -1584,8 +1754,26 @@
     const finaleSpineNode = document.getElementById('finale-spine-node');
     const navLinks = Array.from(document.querySelectorAll('.top-nav a'));
     const statusFilterBtns = Array.from(document.querySelectorAll('.filter-chip'));
+    const chipCountEls = {
+      all: document.querySelector('[data-count-for="all"]'),
+      unread: document.querySelector('[data-count-for="unread"]'),
+      visited: document.querySelector('[data-count-for="visited"]'),
+      favorites: document.querySelector('[data-count-for="favorites"]')
+    };
     const allHeadings = Array.from(document.querySelectorAll('.section-content h3'));
     const linkCards = Array.from(document.querySelectorAll('.link-card'));
+    const cardTitleTextNodes = linkCards.map(card => {
+      const titleEl = card.querySelector('.card-title-text');
+      if (!titleEl) return { card, nodes: [] };
+      const walker = document.createTreeWalker(titleEl, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      let n = walker.nextNode();
+      while (n) {
+        nodes.push(n);
+        n = walker.nextNode();
+      }
+      return { card, nodes };
+    });
     const workbenchSummaryEl = document.getElementById('workbench-summary');
 
     const HEADER_OFFSET_GAP = 20;
@@ -1597,13 +1785,57 @@
       return Math.round(barHeight + HEADER_OFFSET_GAP);
     }
 
-    function updateWorkbenchMetrics() {
-      if (!workbenchSummaryEl) return;
+    let lastVisibleTotal = linkCards.length;
+    let lastIsFiltering = false;
+
+    function updateWorkbenchMetrics(visibleTotal = lastVisibleTotal, isFiltering = lastIsFiltering) {
+      lastVisibleTotal = visibleTotal;
+      lastIsFiltering = isFiltering;
       const totalCount = linkCards.length;
       const visitedCount = linkCards.filter(c => visitedHrefs.has(c.dataset.key)).length;
+      const unreadCount = Math.max(0, totalCount - visitedCount);
       const favCount = linkCards.filter(c => favoriteHrefs.has(c.dataset.key)).length;
       const pct = totalCount > 0 ? Math.round((visitedCount / totalCount) * 100) : 0;
-      workbenchSummaryEl.textContent = `${totalCount} resources · ${visitedCount} reviewed (${pct}%) · ${favCount} saved`;
+
+      if (chipCountEls.all) chipCountEls.all.textContent = String(totalCount);
+      if (chipCountEls.unread) chipCountEls.unread.textContent = String(unreadCount);
+      if (chipCountEls.visited) chipCountEls.visited.textContent = String(visitedCount);
+      if (chipCountEls.favorites) chipCountEls.favorites.textContent = String(favCount);
+
+      if (workbenchSummaryEl) {
+        workbenchSummaryEl.textContent = isFiltering
+          ? `${visibleTotal} of ${totalCount} matching · ${visitedCount} reviewed (${pct}%)`
+          : `${totalCount} resources · ${visitedCount} reviewed (${pct}%)`;
+      }
+    }
+
+    function updateSearchHighlights(queryTokens) {
+      if (typeof CSS === 'undefined' || !CSS.highlights || typeof Highlight === 'undefined') return;
+      CSS.highlights.delete('search-results');
+      if (!queryTokens || queryTokens.length === 0) return;
+
+      const ranges = [];
+      cardTitleTextNodes.forEach(({ card, nodes }) => {
+        if (card.style.display === 'none') return;
+        nodes.forEach(node => {
+          const lower = (node.textContent || '').normalize('NFC').toLowerCase();
+          queryTokens.forEach(token => {
+            if (!token) return;
+            let start = lower.indexOf(token);
+            while (start !== -1) {
+              const range = new Range();
+              range.setStart(node, start);
+              range.setEnd(node, start + token.length);
+              ranges.push(range);
+              start = lower.indexOf(token, start + token.length);
+            }
+          });
+        });
+      });
+
+      if (ranges.length > 0) {
+        CSS.highlights.set('search-results', new Highlight(...ranges));
+      }
     }
 
     updateWorkbenchMetrics();
@@ -1894,9 +2126,6 @@
 
     // 8. Unified Filtering & Search
     function syncStatusFilterUI() {
-      const isFavMode = statusFilter === 'favorites';
-      favoritesFilterBtn.classList.toggle('is-active', isFavMode);
-      favoritesFilterBtn.setAttribute('aria-pressed', isFavMode ? 'true' : 'false');
       statusFilterBtns.forEach(btn => {
         const active = btn.getAttribute('data-status-filter') === statusFilter;
         btn.classList.toggle('is-active', active);
@@ -1914,10 +2143,14 @@
 
     function applyFilters() {
       const rawQuery = searchInput.value;
+      if (searchClearBtn) {
+        searchClearBtn.hidden = rawQuery.length === 0;
+      }
       const normalizedQuery = normalizeSearchText(rawQuery);
       const queryTokens = normalizedQuery ? normalizedQuery.split(' ').filter(Boolean) : [];
       const isFiltering = Boolean(queryTokens.length > 0 || statusFilter !== 'all');
       let anySectionVisible = false;
+      let totalVisibleCards = 0;
 
       sectionRecords.forEach(record => {
         setSectionCollapsed(record, isFiltering ? false : collapsedSectionIds.has(record.id));
@@ -1973,7 +2206,10 @@
             : `${total} ${record.meta.dataset.unit}`;
         }
 
-        if (hasVisibleGrid) anySectionVisible = true;
+        if (hasVisibleGrid) {
+          anySectionVisible = true;
+          totalVisibleCards += visibleCardsCount;
+        }
       });
 
       if (!anySectionVisible) {
@@ -1989,16 +2225,19 @@
         }
       }
       emptyState.style.display = anySectionVisible ? 'none' : 'block';
-      updateWorkbenchMetrics();
+      updateSearchHighlights(queryTokens);
+      updateWorkbenchMetrics(totalVisibleCards, isFiltering);
       updateBottomRunway();
       scheduleScrollUpdate();
     }
 
-    favoritesFilterBtn.addEventListener('click', () => {
-      statusFilter = statusFilter === 'favorites' ? 'all' : 'favorites';
-      syncStatusFilterUI();
-      applyFilters();
-    });
+    if (searchClearBtn) {
+      searchClearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        applyFilters();
+        searchInput.focus();
+      });
+    }
 
     statusFilterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
@@ -2140,7 +2379,13 @@
       });
 
       navLinks.forEach(link => {
-        link.classList.toggle('is-active', link.getAttribute('data-target') === activeSectionId);
+        const isActive = link.getAttribute('data-target') === activeSectionId;
+        link.classList.toggle('is-active', isActive);
+        if (isActive) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
       });
 
       headingMetrics.forEach(({ h3, rect }) => {
