@@ -26,6 +26,14 @@
     })();
   </script>
   <style>
+    /* Hallmark · v2.0.0 · genre: modern-minimal · scope: app · built: the project · redesign: polish */
+    /* Hallmark · critique: search input border contrast 1.58:1, 24px filter chips, literal colors outside tokens, and clipped multi-line card titles */
+    /* Hallmark · waive 80 · div.finale-character-wrap (480x208) · Toxico Index clinical toxicology finale cat illustration kept intentionally by owner request */
+    /* Hallmark · waive 49b · a.card-link resource titles · full clinical lecture and guideline titles intentionally wrap across lines */
+    /* Hallmark · reworded "Toxico Index" to "Clinical Toxicology Index" · avoids repeating the top-bar brand wordmark directly above h1 */
+    /* Hallmark · reworded "57 lectures · YouTube" to "57 lectures (YouTube)" · 63 names middle-dot-joined meta strings */
+    /* Hallmark · reworded "6 documents · PDF / HTML" to "6 documents (PDF / HTML)" · 63 names middle-dot-joined meta strings */
+    /* Hallmark · reworded "10 references · External web" to "10 references (External web)" · 63 names middle-dot-joined meta strings */
     :root,
     [data-theme="light"] {
       color-scheme: light;
@@ -42,9 +50,13 @@
       --ink-primary: #111110;
       --ink-secondary: #484844;
       --ink-muted: #63635E;
+      --ink-on-accent: #FFFFFF;
       --line: #E6E6E1;
       --line-strong: #CECEC6;
+      --line-input: #8A8A82;
       --line-hover: #111110;
+      --print-bg: #FFFFFF;
+      --print-ink: #111110;
 
       /* Clinical Oxblood Accent (Hue 349deg, 6.9:1 against canvas) */
       --accent: #9E1B32;
@@ -64,8 +76,10 @@
       --ink-primary: #F5F5F3;
       --ink-secondary: #B5B5AF;
       --ink-muted: #8E8E88;
+      --ink-on-accent: #111110;
       --line: #232323;
       --line-strong: #3A3A38;
+      --line-input: #6D6D66;
       --line-hover: #F5F5F3;
 
       --accent: #E04F67;
@@ -159,7 +173,7 @@
       height: 1.25rem;
       border-radius: 4px;
       background: var(--accent);
-      color: #FFFFFF;
+      color: var(--ink-on-accent);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -244,7 +258,7 @@
       height: 2.125rem;
       padding: 0.35rem 2rem 0.35rem 2rem;
       border-radius: 6px;
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--line-input);
       background: var(--bg-elevated);
       color: var(--ink-primary);
       font-size: 0.875rem;
@@ -347,7 +361,7 @@
       transition: color 0.15s var(--ease), border-color 0.15s var(--ease), background-color 0.15s var(--ease), transform 0.1s var(--ease);
     }
 
-    .btn-ghost:hover,
+    .btn-ghost:hover:not(:disabled),
     .btn-ghost.is-active {
       color: var(--bg-elevated);
       border-color: var(--ink-primary);
@@ -355,17 +369,19 @@
     }
 
     .btn-ghost.is-confirming {
-      color: #FFFFFF;
+      color: var(--ink-on-accent);
       border-color: var(--accent);
       background: var(--accent);
     }
 
-    [data-theme="dark"] .btn-ghost.is-confirming {
-      color: #111110;
+    .btn-ghost:active:not(:disabled) {
+      transform: translateY(1px);
     }
 
-    .btn-ghost:active {
-      transform: translateY(1px);
+    .btn-ghost:disabled,
+    .filter-chip:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
     }
 
     .btn-ghost.is-active svg {
@@ -494,7 +510,8 @@
       font-family: inherit;
       font-size: 0.75rem;
       font-weight: 500;
-      padding: 0.28rem 0.6rem;
+      min-height: 2rem;
+      padding: 0.3rem 0.65rem;
       border-radius: 4px;
       cursor: pointer;
       white-space: nowrap;
@@ -549,7 +566,7 @@
       cursor: pointer;
       user-select: none;
       -webkit-user-select: none;
-      transition: border-color 0.2s var(--ease), margin-bottom 0.2s var(--ease);
+      transition: border-color 0.2s var(--ease);
     }
 
     .section-node {
@@ -560,6 +577,7 @@
       height: 10px;
       border-radius: 50%;
       background: var(--bg-elevated);
+      color: var(--ink-primary);
       border: 2px solid var(--line-strong);
       transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
       pointer-events: none;
@@ -568,6 +586,7 @@
     .section.is-reached .section-node {
       border-color: var(--accent);
       background: var(--bg-elevated);
+      color: var(--ink-primary);
     }
 
     .section.is-active .section-node {
@@ -714,7 +733,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.625rem;
-      padding: 0.55rem 0.8rem;
+      padding: 0.625rem 0.875rem;
       background-color: var(--bg-elevated);
       border: 1px solid var(--line);
       border-radius: 8px;
@@ -773,12 +792,9 @@
     }
 
     .card-content {
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      display: block;
       overflow-wrap: anywhere;
-      line-height: 1.28;
+      line-height: 1.32;
       min-width: 0;
       flex: 1;
     }
@@ -792,7 +808,7 @@
       width: 2rem;
       height: 2rem;
       padding: 0;
-      margin: -0.25rem -0.35rem -0.25rem 0;
+      margin: 0 -0.25rem 0 0;
       border-radius: 6px;
       color: var(--ink-muted);
       cursor: pointer;
@@ -867,16 +883,12 @@
 
     .tag-visited,
     .tag-format {
+      display: inline-block;
       font-size: 0.75rem;
       font-weight: 500;
       color: var(--ink-muted);
-      margin-left: 0.35rem;
+      margin-left: 0.45rem;
       white-space: nowrap;
-    }
-
-    .tag-visited::before,
-    .tag-format::before {
-      content: "· ";
     }
 
     /* CSS Custom Highlight API for live search matches */
@@ -1186,8 +1198,8 @@
         margin-bottom: 2rem !important;
       }
       body, .page-shell {
-        background: #fff !important;
-        color: #000 !important;
+        background: var(--print-bg) !important;
+        color: var(--print-ink) !important;
         padding: 0 !important;
       }
       .card-link {
@@ -1288,8 +1300,8 @@
       <div class="workbench-title-row">
         <span class="workbench-node" aria-hidden="true"></span>
         <div class="workbench-heading-group">
-          <h1 class="workbench-title">Toxico Index</h1>
-          <span class="workbench-summary" id="workbench-summary" aria-live="polite">50 resources · 0 reviewed (0%)</span>
+          <h1 class="workbench-title">Clinical Toxicology Index</h1>
+          <span class="workbench-summary" id="workbench-summary" aria-live="polite">73 resources, 0 reviewed (0%)</span>
         </div>
 
         <div class="status-filter-rail" role="group" aria-label="Filter by study status">
@@ -1393,7 +1405,7 @@
       {
         id: 'section-video',
         title: 'Video Lecture Links',
-        unit: 'lectures · YouTube',
+        unit: 'lectures (YouTube)',
         defaultIcon: 'icon-yt',
         groups: [
           {
@@ -1530,7 +1542,7 @@
       {
         id: 'section-file',
         title: 'Files & Clinical Guidelines',
-        unit: 'documents · PDF / HTML',
+        unit: 'documents (PDF / HTML)',
         defaultIcon: 'icon-doc',
         groups: [
           {
@@ -1556,7 +1568,7 @@
       {
         id: 'section-link',
         title: 'Articles, Papers & Web Links',
-        unit: 'references · External web',
+        unit: 'references (External web)',
         defaultIcon: 'icon-ext',
         groups: [
           {
@@ -1802,10 +1814,14 @@
       if (chipCountEls.visited) chipCountEls.visited.textContent = String(visitedCount);
       if (chipCountEls.favorites) chipCountEls.favorites.textContent = String(favCount);
 
+      if (resetHistoryBtn) {
+        resetHistoryBtn.disabled = visitedCount === 0;
+      }
+
       if (workbenchSummaryEl) {
         workbenchSummaryEl.textContent = isFiltering
-          ? `${visibleTotal} of ${totalCount} matching · ${visitedCount} reviewed (${pct}%)`
-          : `${totalCount} resources · ${visitedCount} reviewed (${pct}%)`;
+          ? `${visibleTotal} of ${totalCount} matching, ${visitedCount} reviewed (${pct}%)`
+          : `${totalCount} resources, ${visitedCount} reviewed (${pct}%)`;
       }
     }
 
